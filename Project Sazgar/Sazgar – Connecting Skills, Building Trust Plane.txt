@@ -1,0 +1,52 @@
+# Sazgar – Local Workers & Services Marketplace
+
+**Sazgar** is a modern, location-based mobile application designed to connect local skilled workers with customers across Pakistan. The platform makes it easy for customers to find, hire, and communicate with trusted professionals for everyday household, commercial, and technical services.
+
+### How Sazgar Works
+
+Sazgar provides two main user roles:
+
+**1. Customers**
+Customers can discover nearby skilled workers, browse service categories, view worker profiles, check experience and ratings, post jobs, communicate with workers, and hire suitable professionals.
+
+**2. Workers**
+Skilled workers such as electricians, plumbers, carpenters, painters, mechanics, AC technicians, cleaners, and other service providers can register, create professional profiles, showcase their skills, discover nearby job opportunities, communicate with customers, and manage their work.
+
+### Core Features
+
+- Separate registration and onboarding for customers and workers.
+- Location-based worker discovery and job matching.
+- Worker profiles with skills, experience, service areas, and ratings.
+- Job posting, applications, and hiring management.
+- Real-time chat between customers and workers.
+- Worker identity verification and admin approval.
+- Job status tracking and completion management.
+- Reviews and ratings after completed jobs.
+- Notifications for new jobs, messages, and updates.
+- Admin dashboard for managing users, workers, jobs, and reports.
+
+### Branding & UI/UX
+
+Sazgar follows a clean, professional, minimal, and modern design system.
+
+- **Primary Color:** Red `#E11D2E`
+- **Secondary Color:** Dark Red `#C81E28`
+- **Light Background:** White `#FFFFFF`
+- **Dark Background:** `#0B0F14`
+- **Dark Surface:** `#1F2937`
+- **Muted Text:** `#6B7280`
+- **Typography:** Madani Arabic for Urdu, with a clean modern sans-serif font for English.
+- **Languages:** English and Urdu.
+- **Themes:** Fully supported Light Mode and Dark Mode.
+- **Icons:** Clean, consistent SVG/vector icons.
+- **Illustrations:** Professional flat 2D illustrations without 3D effects.
+
+The application should offer smooth animations, responsive layouts, accessible navigation, consistent spacing, and a premium user experience.
+
+### Brand Mission
+
+**"Connecting Local Skills with Local Needs."**
+
+Sazgar aims to empower skilled workers by providing better access to employment opportunities while helping customers find reliable local services quickly, conveniently, and confidently.
+
+The ultimate goal is to build a trusted digital marketplace for skilled workers and customers throughout Pakistan.

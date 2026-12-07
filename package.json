@@ -1,0 +1,10 @@
+{
+  "name": "sazgar-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start:web": "npm --prefix frontend run web",
+    "start:mobile": "npm --prefix frontend start",
+    "start:backend": "npm --prefix backend run dev"
+  }
+}

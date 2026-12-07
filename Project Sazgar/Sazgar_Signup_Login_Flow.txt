@@ -1,0 +1,106 @@
+SAZGAR — COMPLETE SIGN UP & SIGN IN FLOW
+Scope: Authentication screens and navigation only
+
+1. WELCOME SCREEN
+- Display Sazgar logo and two buttons: Sign Up and Sign In.
+- Do NOT ask the user to select Customer or Worker on the Welcome screen.
+- Optional: English/Urdu language selector, Terms and Privacy links.
+- If a valid session already exists, skip Welcome and redirect using the saved account state.
+
+2. SIGN UP — NEW USERS
+
+STEP 1: SELECT ACCOUNT ROLE
+- Show two options: Customer and Worker.
+- The selection determines the initial mode of one shared user account.
+- Continue to phone number entry.
+
+STEP 2: ENTER PHONE NUMBER
+- Show Pakistan country code +92 and a mobile number input.
+- Accept Pakistani numbers in 03XXXXXXXXX or +923XXXXXXXXX format; normalize to +923XXXXXXXXX.
+- Require a valid mobile number before enabling Continue.
+- No email or password fields.
+- If the number already belongs to an account, offer Sign In instead of creating a duplicate.
+
+STEP 3: VERIFY OTP
+- Send a one-time verification code to the entered phone number.
+- Show OTP input, Verify button, Resend Code countdown, and Change Number option.
+- Show clear errors for incorrect, expired or rate-limited codes.
+- Verify OTP securely on the server; create the account/session only after successful verification.
+- Save the selected initial role to the account.
+
+STEP 4: SELECT LOCATION (REQUIRED FOR BOTH ROLES)
+- Province/Region selector (required): Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad Capital Territory, Azad Jammu & Kashmir, Gilgit-Baltistan.
+- District selector: filtered by selected province/region.
+- City/Town selector (required): filtered by selected district.
+- Optional Area/Village field with manual entry for places missing from the list.
+- Make the selectors searchable. Do not allow Continue until all configured required fields are selected.
+- Save location against the user account.
+
+STEP 5: COMPLETE PROFILE (OPTIONAL)
+- Show optional Display Name and Profile Photo fields.
+- Buttons: Continue and Skip for Now.
+- Skipping must not block account creation or sign-in.
+
+STEP 6: REDIRECT
+- If Customer was selected: open Customer Dashboard.
+- If Worker was selected: open Worker Identity Verification entry screen.
+- Worker verification and approval are separate from this Sign Up / Sign In specification.
+
+SIGN UP FLOW DIAGRAM
+Welcome → Sign Up → Select Customer/Worker → Phone Number → OTP Verification → Select Province/District/City → Optional Profile (or Skip)
+  Customer → Customer Dashboard
+  Worker → Worker Verification entry
+
+3. SIGN IN — EXISTING USERS
+
+STEP 1: ENTER REGISTERED PHONE NUMBER
+- Tap Sign In on Welcome.
+- Show Pakistan +92 mobile number field and Continue button.
+- No role selection, email or password.
+- For unregistered numbers, show a helpful Sign Up option without exposing unnecessary account details.
+
+STEP 2: VERIFY OTP
+- Send a new OTP and show code input, Verify, Resend countdown and Change Number.
+- Validate the code on the server and securely establish a session.
+- Handle invalid code, expired code, network errors and resend limits.
+
+STEP 3: RESTORE ACCOUNT & REDIRECT
+- Load the existing user's saved role/mode and onboarding state.
+- If mandatory location was not completed: resume Location Selection.
+- If active mode is Customer: open Customer Dashboard.
+- If active mode is Worker and verification is not submitted: open Worker Verification entry/resume screen.
+- If active mode is Worker and verification is pending: open Pending Review screen.
+- If active mode is Worker and verification was rejected: open Rejected / Resubmit screen.
+- If active mode is Worker and verification is approved: open Worker Dashboard.
+- Never allow an unapproved worker into the Worker Dashboard.
+
+SIGN IN FLOW DIAGRAM
+Welcome → Sign In → Phone Number → OTP Verification → Restore Existing Account
+  Incomplete required location → Location Selection
+  Customer mode → Customer Dashboard
+  Worker mode (not started) → Verification entry
+  Worker mode (pending) → Pending Review
+  Worker mode (rejected) → Rejected / Resubmit
+  Worker mode (approved) → Worker Dashboard
+
+4. BASIC NAVIGATION RULES
+- Back from Phone Number returns to Sign Up Role Selection or Welcome Sign In, as applicable.
+- Change Number from OTP returns to the corresponding Phone Number screen.
+- Preserve form input when navigating backward.
+- Signing in never asks the user to choose Customer or Worker again.
+- One mobile number corresponds to one account; do not create separate Customer and Worker accounts.
+- When already signed in, mode switching does not require another OTP; it only changes the saved active mode.
+- Signing out clears the session, not the account, selected location or saved onboarding progress.
+
+5. AUTH SCREEN CHECKLIST
+[ ] Welcome
+[ ] Sign Up: Role Selection
+[ ] Sign Up: Phone Number
+[ ] Sign Up: OTP Verification
+[ ] Sign Up: Location Selection
+[ ] Sign Up: Optional Profile / Skip
+[ ] Sign In: Phone Number
+[ ] Sign In: OTP Verification
+[ ] Automatic Redirect / Resume Incomplete Sign Up
+
+END OF SIGN UP & SIGN IN FLOW
